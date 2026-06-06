@@ -1,0 +1,58 @@
+package com.example.techpulse.service;
+
+import com.example.techpulse.dto.VacancyRequest;
+import com.example.techpulse.dto.VacancyResponse;
+import com.example.techpulse.entity.Vacancy;
+import com.example.techpulse.repository.VacancyRepository;
+import lombok.AllArgsConstructor;
+import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Service
+@AllArgsConstructor
+
+public class VacancyService {
+
+    private final VacancyRepository vacancyRepository;
+
+    public VacancyResponse createVacancy(VacancyRequest vacancyRequest) {
+
+        Vacancy vacancy = new Vacancy();
+        vacancy.setVacancyName(vacancyRequest.vacancyTitle());
+        vacancy.setVacancyStack(vacancyRequest.vacancyDescription());
+        Vacancy savedVacancy = vacancyRepository.save(vacancy);
+
+
+
+        return new VacancyResponse(
+                savedVacancy.getVacancyId(),
+                savedVacancy.getVacancyName(),
+                savedVacancy.getVacancyStack()
+
+        );
+
+    }
+
+    public List <VacancyResponse> getAllVacancies() {
+
+
+            List<VacancyResponse> vacancies = new ArrayList<>();
+
+            for (Vacancy vacancy : vacancyRepository.findAll()) {
+                VacancyResponse response = new VacancyResponse(
+                        vacancy.getVacancyId(),
+                        vacancy.getVacancyName(),
+                        vacancy.getVacancyStack()
+                );
+                vacancies.add(response);
+
+            }
+
+            return vacancies;
+
+    }
+
+
+}
