@@ -31,7 +31,25 @@ public class VacancyController {
         return vacancyService.createVacancy(vacancyRequest);
 
 
+    }
 
+
+    @GetMapping ("/{id}")
+    public VacancyResponse getVacancyById(@PathVariable Long id) {
+        return vacancyService.getVacancyById(id);
+    }
+
+
+    @DeleteMapping ("/{id}")
+    public void deleteVacancyById(@PathVariable Long id) {
+        vacancyService.deleteVacancyById(id);
+    }
+
+
+    @PutMapping ("/{id}")
+    public VacancyResponse updateVacancyById(@PathVariable Long id,@Valid @RequestBody VacancyRequest vacancyRequest) {
+
+        return vacancyService.updateVacancy(id, vacancyRequest);
 
     }
 
