@@ -6,8 +6,10 @@ import com.example.techpulse.dto.VacancyResponse;
 import com.example.techpulse.service.VacancyService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 
 @RestController
@@ -26,11 +28,13 @@ public class VacancyController {
 
 
     @PostMapping
-    public VacancyResponse createVacancy(@Valid @RequestBody VacancyRequest vacancyRequest) {
+    public ResponseEntity <VacancyResponse> createVacancy(@Valid @RequestBody VacancyRequest vacancyRequest) {
 
-        return vacancyService.createVacancy(vacancyRequest);
+        VacancyResponse response = vacancyService.createVacancy(vacancyRequest);
 
-
+        return ResponseEntity
+                .created(URI.create("/pulse/vacancies/" + response.id()))
+                .body(response);
     }
 
 

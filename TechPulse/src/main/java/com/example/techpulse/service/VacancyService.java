@@ -2,12 +2,13 @@ package com.example.techpulse.service;
 
 import com.example.techpulse.dto.VacancyRequest;
 import com.example.techpulse.dto.VacancyResponse;
+import com.example.techpulse.entity.EntityType;
 import com.example.techpulse.entity.Vacancy;
+import com.example.techpulse.exception.NotFoundException;
 import com.example.techpulse.repository.VacancyRepository;
 import lombok.AllArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -59,9 +60,7 @@ public class VacancyService {
 
     public VacancyResponse getVacancyById(Long vacancyId) {
 
-        Vacancy vacancy = vacancyRepository.findById(vacancyId).orElseThrow(()->new ResponseStatusException(
-                HttpStatus.NOT_FOUND, "Вакансия не найдена"
-        ));
+        Vacancy vacancy = vacancyRepository.findById(vacancyId).orElseThrow(()->new NotFoundException(EntityType.VACANCY,vacancyId));
 
         return new VacancyResponse(
                 vacancy.getVacancyId(),
@@ -77,8 +76,7 @@ public class VacancyService {
         Vacancy vacancy = vacancyRepository.findById(vacancyId)
                 .orElseThrow(()->
 
-                    new ResponseStatusException(HttpStatus.NO_CONTENT,
-                            "Вакансия не найдена"));
+                        new NotFoundException(EntityType.VACANCY,vacancyId));
 
     vacancyRepository.delete(vacancy);
 
@@ -88,7 +86,7 @@ public class VacancyService {
     public VacancyResponse updateVacancy (Long id,VacancyRequest vacancyRequest) {
 
         Vacancy vacancy = vacancyRepository.findById(id).orElseThrow(
-                ()->new ResponseStatusException(HttpStatus.NOT_FOUND,"Вакансия не найдена")
+                ()->new NotFoundException(EntityType.VACANCY,id)
         );
 
         vacancy.setVacancyName(vacancyRequest.vacancyTitle());
